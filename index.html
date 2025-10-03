@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Untukmu Sayangku ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+      z-index: 2;
+    }
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 35px;
+      border-radius: 30px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      max-width: 500px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      border: 5px solid #ff4d6d;
+    }
+    h1 {
+      color: #e91e63;
+      margin-bottom: 15px;
+      font-size: 32px;
+      animation: glow 2s infinite alternate;
+    }
+    p {
+      font-size: 19px;
+      line-height: 1.7;
+      color: #333;
+    }
+    .highlight {
+      font-weight: bold;
+      font-size: 20px;
+      color: #e91e63;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 15px #ff4d6d; }
+      to { text-shadow: 0 0 35px #ff1e56; }
+    }
+    /* Love jatuh */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 22px;
+      animation: fall 6s linear infinite;
+      z-index: 1;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    /* Tombol kejutan */
+    .btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #e91e63;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ff4d6d;
+      transform: scale(1.05);
+    }
+    .secret {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff1744;
+      font-weight: bold;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <!-- Foto pacar -->
+      <img src="https://i.ibb.co/C5HSDXgm/db492a44a387bfe8bb3a36bf25cc6f7e.jpg" alt="Foto Pacar">
+      <h1>Untukmu, Cintaku 💖</h1>
+      <p>Kamu adalah <span class="highlight">jawaban dari semua doaku</span> ✨</p>
+      <p>Sejak aku mengenalmu, dunia ini terasa lebih indah 🌹</p>
+      <p>Setiap detik bersamamu adalah anugerah yang tak ternilai 🥰</p>
+      <p>Aku berjanji akan selalu menjaga dan mencintaimu selamanya 💍</p>
+      <button class="btn" onclick="showSecret()">Klik di sini, Sayang 💕</button>
+      <div class="secret" id="secretMessage">💘 Aku ingin bersamamu sampai akhir hayatku 💘</div>
+    </div>
+  </div>
+
+  <!-- Musik otomatis -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Script love jatuh -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.innerHTML = "❤️";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 300);
+
+    function showSecret() {
+      document.getElementById("secretMessage").style.display = "block";
+    }
+  </script>
+</body>
+  </html>
